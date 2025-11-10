@@ -1,0 +1,88 @@
+/* --- FINAL AESTHETIC AND LAYOUT OVERRIDES --- */
+
+/* 1. Universal Colors and Font Reset (Ensures dark background) */
+body {
+    background-color: #141414 !important; /* Forces dark background */
+    color: #F5F5F5 !important;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh; /* Ensures full height on mobile */
+}
+
+/* 2. Layout Fixes: Ensure content flows vertically */
+main {
+    width: 100%;
+    padding-top: 10px;
+}
+
+/* --- HERO VIDEO FIX: Prevents 9:16 video from stretching in the 16:9 hero container --- */
+#quickPlayer.video-9-16 {
+    /* If the source video is 9:16, override object-cover to contain to maintain aspect ratio */
+    object-fit: contain !important;
+}
+#quickPlayer.video-16-9 {
+    /* If the source video is 16:9, use cover to fill the whole space */
+    object-fit: cover !important;
+}
+/* -------------------------------------------------------------------------------------- */
+
+
+/* 3. Grid Container Styling (New Vertical Layout) */
+/* The layout is now managed by Tailwind classes on the grid-container itself (e.g., grid grid-cols-5) */
+.video-grid-container {
+    padding-bottom: 20px; 
+    display: grid;
+    /* Gap is defined by Tailwind gap-4 */
+}
+
+/* 4. Video Card Styling (Now using aspect-ratio for responsiveness) */
+.video-card {
+    /* No flex-shrink or manual width/height needed here, let the grid manage size */
+    transition: transform 0.3s ease-in-out;
+    background-color: #1F2937; /* Dark background for cards */
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Aspect Ratio Classes using padding-bottom technique for video responsiveness in grid */
+/* 16:9 Aspect Ratio (Widescreen) */
+.aspect-16\/9 {
+    position: relative;
+    padding-top: 56.25%; /* 9/16 = 0.5625 */
+}
+/* 9:16 Aspect Ratio (Vertical) */
+.aspect-9\/16 {
+    position: relative;
+    padding-top: 177.77%; /* 16/9 = 1.7777 */
+}
+/* Video element must fill the aspect ratio container */
+.video-card video, .video-card .video-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 5. Hover Effect */
+.video-card:hover {
+    transform: scale(1.05); /* Reduced scale slightly for grid to avoid clipping issues */
+    z-index: 50; 
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.7);
+}
+
+/* 6. Watch Later Button Style */
+.watch-later-btn {
+    z-index: 60; /* Ensure button is above title/video */
+    /* Other styling is managed by script.js and tailwind */
+}
+.watch-later-btn.bg-red-600\/20 {
+    background-color: rgba(220, 38, 38, 0.2) !important; 
+    border: 2px solid #dc2626; 
+    color: #dc2626 !important;
+}
